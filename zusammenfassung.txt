@@ -1,0 +1,41 @@
+Smartes Batteriemanagement System plannung
+
+1. Batterie Ladesicherung out of the box:
+	Sicherung durch balancer erkennung geggeben.
+	Anomalien erkennung
+	Start wird verweigert wenn balancer anschluss fehlt (ausser im Normal/Fast charge mode -> führ batterien die nicht keinen balancer anschluss verfügen).
+	Zellenzahl-Erkennung, könne an den pi geggeben werden
+	Eingebaute Sicherheitslogik
+	
+
+
+2. Pi Kontrolle über Ladeverhalten
+	Kann Ladenstarten starten/stoppen
+	Kann ladestrom einstellen (auf pi bildschirm aus mit custom mods etc)
+	Batterie typ wird eingestellt (Datenbank)
+	Mit TVC (Terminal Volltage controll bzw. Endspannungsreglung) Dekce (werden wir nicht bentzen, gibt nur das absolute maximum im bereich 95-110%)
+	Mit Storage mode speziellen bereich einstellen (50%. 30% etc durch mathematische berechnung der jeweiligen Volltanzahl) das verwenden wir
+
+3. Menschlicher Konfigurationsfehler
+	-> Balancer Anschluss erkennt nur Zell anzahl und überprüft konsistenz der max, min ladung der zellen je nach eingestellten Typ
+	der eingestellte Typ jedoch wird durch den Menschen gesteuert. Anhand der Datenbank und der anmeldung/eintragung einer Batterie
+
+	->Ausserdem kann andersrum ein vollgeladene Batterie mit falsch eingetragenen Typ als abnormal angegeben werden wenn der typ eine niedrigere V/Zelle hat.
+
+	->TVC werden wir nicht anfassen aber kann max spannung verändern.
+
+4. Protokoll methoden und Fehlermeldungen
+
+
+5. Physische und logische steckverbindungen
+
+6. Workflow
+	1. Batterie/n wird zum laden/abchecken am lader angesteckt.
+		1.1. Über imax bA64
+		1.2. Über andere Ladegeräte
+			Es wird ein zweiter abcheck beim imax benötigt um Veränderte werde in der Datenbank festzuhalten
+	2. Batterien gehen in den Betrieb oder in die Ladung
+		2.2 Batterien gehen in den Betrieb
+		2.3 Batterien gehen in die Lagerung
+
+	
