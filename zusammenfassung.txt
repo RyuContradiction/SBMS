@@ -36,6 +36,16 @@ Smartes Batteriemanagement System plannung
 			Es wird ein zweiter abcheck beim imax benötigt um Veränderte werde in der Datenbank festzuhalten
 	2. Batterien gehen in den Betrieb oder in die Ladung
 		2.2 Batterien gehen in den Betrieb
+			2.2.1 
 		2.3 Batterien gehen in die Lagerung
+			2.3.1 zweiter checkup vor dem laden um optimale Lagerladung zu checken und zu laden
+			2.3.2 Lagerung
 
-	
+Methoden fuer das Programm
+1. Batterie Regrestrierung
+2. Batterie check -> checkt voherrigen Zustand und den eingegebene naechsten Nutzungszustand um zu gucken ob und wie geladen werden soll (ersmal option einstellen das man das manuell einstellen kann) und Warnungen, Analysen und Empfehlungen zu geben.
+3. Batterie adjusted charging -> bekommt die daen von check und laed die Batterie anhand dieser Daten und ggf daten von der Datenbank anhand einer mathematischen Formelll
+4. Batterie entfernen
+5. Batterie Manuelles laden 
+6. Batterie foreign charging -> um Batterien auch woanders laden zu koennen
+7. Batterie undokumentierte ladeaenderung festhalten (durch vergessenen check up vorm laden beim anderen ladegeraet oder  am imax v2)

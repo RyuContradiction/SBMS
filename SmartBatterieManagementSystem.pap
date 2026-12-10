@@ -1,13 +1,388 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<FRAME GUID="2FB25471-B62C-4EE6-BD43-F819C095ACF8" FORMAT="0000" APP_VERSION="2.2.0.8" CHECKSUM="365D8FFF6479C220">
-  <PROJECT FORMAT="1.00" NAME="SmartBatterieManagementSystem" AUTHOR="Michael" CREATED="2026.12.09 21:03:50" MODIFIED="2026.12.09 21:03:50">
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SBMS project with updated battery check -->
+<FRAME GUID="2FB25471-B62C-4EE6-BD43-F819C095ACF8" FORMAT="0000" APP_VERSION="2.2.0.8" CHECKSUM="UNSIGNED">
+  <PROJECT FORMAT="1.00" NAME="SmartBatterieManagementSystem" AUTHOR="Michael" CREATED="2026.12.09 21:03:50" MODIFIED="2026.12.10 13:13:46">
     <DIAGRAMS>
-      <DIAGRAM FORMAT="1.00" ID="0" NAME="Hauptprogramm 1" CREATED="2026.12.09 21:04:03" MODIFIED="2026.12.09 21:04:03">
+      <DIAGRAM FORMAT="1.00" ID="0" NAME="SBMS.add" CREATED="2026.12.09 21:04:03" MODIFIED="2026.12.10 12:41:37">
+        <LAYOUT FORMAT="1.00" COLUMNS="1" ROWS="6">
+          <ENTRIES>
+            <ENTRY COLUMN="0" ROW="0" ANCHOR="True">
+              <FIGURE SUBTYPE="PapTitle" FORMAT="1.00" ID="0">
+                <TEXT><![CDATA[SBMS.add]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="0" ROW="1">
+              <FIGURE SUBTYPE="PapStart" FORMAT="1.00" ID="1">
+                <TEXT><![CDATA[Start]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="0" ROW="2">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="4">
+                <TEXT><![CDATA[Neue Batterie mit rfid sticker scanen]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="0" ROW="3">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="6">
+                <TEXT><![CDATA[Daten zur Batterie eingeben :
+Akku-ID
+Hersteller / Modell
+Zellchemie
+Zellenzahl in Serie
+Nennkapazität
+Balanceranschluss]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="0" ROW="4">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="8">
+                <TEXT><![CDATA[Den naechsten Arbeitszustnd eintragen (Lagern, Laden, imBetrieb)]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="0" ROW="5">
+              <FIGURE SUBTYPE="PapEnd" FORMAT="1.00" ID="2">
+                <TEXT><![CDATA[Ende]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+          </ENTRIES>
+        </LAYOUT>
+        <CONNECTIONS>
+          <CONNECTION FORMAT="1.00" ID="3" FROM="1" TO="4" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="5" FROM="4" TO="6" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="7" FROM="6" TO="8" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="9" FROM="8" TO="2" TEXT="" />
+        </CONNECTIONS>
+      </DIAGRAM>
+      <DIAGRAM FORMAT="1.00" ID="1" NAME="SBMS.check(akku_ID, next_usage)" CREATED="2026.12.10 11:02:35" MODIFIED="2026.12.10 13:13:46">
+        <LAYOUT FORMAT="1.00" COLUMNS="5" ROWS="18">
+          <ENTRIES>
+            <ENTRY COLUMN="0" ROW="10">
+              <FIGURE SUBTYPE="PapConnector" FORMAT="1.00" ID="30">
+                <TEXT><![CDATA[]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="0" ROW="13">
+              <FIGURE SUBTYPE="PapConnector" FORMAT="1.00" ID="31">
+                <TEXT><![CDATA[]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="0" ROW="16">
+              <FIGURE SUBTYPE="PapConnector" FORMAT="1.00" ID="32">
+                <TEXT><![CDATA[]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="1" ROW="9">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="17">
+                <TEXT><![CDATA[Ladezustand für den geplanten Einsatz bewerten
+Einsatz, vorheriges Laden oder erneuten Check empfehlen]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="1" ROW="10">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="18">
+                <TEXT><![CDATA[Ergebnis: BETRIEBSEMPFEHLUNG]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="1" ROW="12">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="23">
+                <TEXT><![CDATA[SBMS.manuell_charging
+Ladeprofil und Grenzwerte anzeigen]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="1" ROW="13">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="24">
+                <TEXT><![CDATA[Ergebnis: MANUELLE LADEEMPFEHLUNG]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="2" ROW="0" ANCHOR="True">
+              <FIGURE SUBTYPE="PapTitle" FORMAT="1.00" ID="0">
+                <TEXT><![CDATA[SBMS.check(akku_ID, next_usage)]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="2" ROW="1">
+              <FIGURE SUBTYPE="PapStart" FORMAT="1.00" ID="1">
+                <TEXT><![CDATA[Start]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="2" ROW="2">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="2">
+                <TEXT><![CDATA[Akku-Profil und letzten Check laden
+SoC und SoH mit Messzeitpunkt übernehmen]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="2" ROW="3">
+              <FIGURE SUBTYPE="PapCondition" FORMAT="1.00" ID="3">
+                <TEXT><![CDATA[Profil verfügbar und Nutzungswunsch gültig?
+Lagerung, Betrieb, Charging_automatic,
+Charging_manuell oder Charging_foreign]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="2" ROW="4">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="6">
+                <TEXT><![CDATA[Aktuelle Messwerte der zugeordneten
+Station erfassen]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="2" ROW="5">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="7">
+                <TEXT><![CDATA[Zellzahl, Balanceranschluss, Zellspannungen,
+Zellabweichung und Temperatur nach Profil prüfen]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="2" ROW="6">
+              <FIGURE SUBTYPE="PapCondition" FORMAT="1.00" ID="8">
+                <TEXT><![CDATA[Sicherheitsanomalie oder für die
+Prüfung nötige Messwerte fehlen?]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="2" ROW="7">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="11">
+                <TEXT><![CDATA[SoC bei geeigneten Messbedingungen schätzen
+SoH aus letztem Kapazitätstest übernehmen
+Fehlende Zustandswerte als unbekannt führen]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="2" ROW="8">
+              <FIGURE SUBTYPE="PapCondition" FORMAT="1.00" ID="12">
+                <TEXT><![CDATA[Lagerung gewünscht?]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="2" ROW="9">
+              <FIGURE SUBTYPE="PapCondition" FORMAT="1.00" ID="16">
+                <TEXT><![CDATA[Betrieb gewünscht?]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="2" ROW="11">
+              <FIGURE SUBTYPE="PapCondition" FORMAT="1.00" ID="19">
+                <TEXT><![CDATA[Charging_automatic?]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="2" ROW="12">
+              <FIGURE SUBTYPE="PapCondition" FORMAT="1.00" ID="22">
+                <TEXT><![CDATA[Charging_manuell?]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="2" ROW="13">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="25">
+                <TEXT><![CDATA[SBMS.foreign_charging
+Messwerte vor Fremdladung sichern
+Kontrollmessung danach vorsehen]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="2" ROW="14">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="26">
+                <TEXT><![CDATA[Ergebnis: FREMDLADUNG DOKUMENTIEREN]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="2" ROW="16">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="50">
+                <TEXT><![CDATA[Prüfergebnis am Pi anzeigen und protokollieren]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="2" ROW="17">
+              <FIGURE SUBTYPE="PapEnd" FORMAT="1.00" ID="51">
+                <TEXT><![CDATA[Ende]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="3" ROW="3">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="4">
+                <TEXT><![CDATA[Fehlendes Profil, DB-Fehler oder
+ungültige Eingabe melden]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="3" ROW="4">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="5">
+                <TEXT><![CDATA[Ergebnis: PRÜFUNG NICHT MÖGLICH]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="3" ROW="6">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="9">
+                <TEXT><![CDATA[Ursache am Pi anzeigen und protokollieren
+Keinen Ladevorgang empfehlen]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="3" ROW="7">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="10">
+                <TEXT><![CDATA[Ergebnis: GESPERRT]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="3" ROW="8">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="13">
+                <TEXT><![CDATA[Zellspannungen mit dem hinterlegten
+Lagerbereich abgleichen]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="3" ROW="9">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="14">
+                <TEXT><![CDATA[Im Bereich → lagerbereit
+Darunter → Storage-Laden empfehlen
+Darüber → Storage-Entladen empfehlen
+Nicht beurteilbar → Prüfung anfordern]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="3" ROW="10">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="15">
+                <TEXT><![CDATA[Ergebnis: LAGEREMPFEHLUNG]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="3" ROW="11">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="20">
+                <TEXT><![CDATA[SBMS.adaptive_charging
+Ladeempfehlung aus Profil und Messwerten ableiten
+Programm und Sollstrom am Pi anzeigen]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="3" ROW="12">
+              <FIGURE SUBTYPE="PapActivity" FORMAT="1.00" ID="21">
+                <TEXT><![CDATA[Ergebnis: ADAPTIVE LADEEMPFEHLUNG]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="4" ROW="4">
+              <FIGURE SUBTYPE="PapConnector" FORMAT="1.00" ID="40">
+                <TEXT><![CDATA[]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="4" ROW="7">
+              <FIGURE SUBTYPE="PapConnector" FORMAT="1.00" ID="41">
+                <TEXT><![CDATA[]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="4" ROW="10">
+              <FIGURE SUBTYPE="PapConnector" FORMAT="1.00" ID="42">
+                <TEXT><![CDATA[]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="4" ROW="12">
+              <FIGURE SUBTYPE="PapConnector" FORMAT="1.00" ID="43">
+                <TEXT><![CDATA[]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="4" ROW="16">
+              <FIGURE SUBTYPE="PapConnector" FORMAT="1.00" ID="44">
+                <TEXT><![CDATA[]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+          </ENTRIES>
+        </LAYOUT>
+        <CONNECTIONS>
+          <CONNECTION FORMAT="1.00" ID="60" FROM="1" TO="2" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="61" FROM="2" TO="3" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="62" FROM="3" TO="6" TEXT="ja" />
+          <CONNECTION FORMAT="1.00" ID="63" FROM="3" TO="4" TEXT="nein" />
+          <CONNECTION FORMAT="1.00" ID="64" FROM="4" TO="5" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="65" FROM="6" TO="7" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="66" FROM="7" TO="8" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="67" FROM="8" TO="9" TEXT="ja" />
+          <CONNECTION FORMAT="1.00" ID="68" FROM="8" TO="11" TEXT="nein" />
+          <CONNECTION FORMAT="1.00" ID="69" FROM="9" TO="10" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="70" FROM="11" TO="12" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="71" FROM="12" TO="13" TEXT="ja" />
+          <CONNECTION FORMAT="1.00" ID="72" FROM="12" TO="16" TEXT="nein" />
+          <CONNECTION FORMAT="1.00" ID="73" FROM="13" TO="14" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="74" FROM="14" TO="15" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="75" FROM="16" TO="17" TEXT="ja" />
+          <CONNECTION FORMAT="1.00" ID="76" FROM="16" TO="19" TEXT="nein" />
+          <CONNECTION FORMAT="1.00" ID="77" FROM="17" TO="18" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="78" FROM="19" TO="20" TEXT="ja" />
+          <CONNECTION FORMAT="1.00" ID="79" FROM="19" TO="22" TEXT="nein" />
+          <CONNECTION FORMAT="1.00" ID="80" FROM="20" TO="21" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="81" FROM="22" TO="23" TEXT="ja" />
+          <CONNECTION FORMAT="1.00" ID="82" FROM="22" TO="25" TEXT="nein" />
+          <CONNECTION FORMAT="1.00" ID="83" FROM="23" TO="24" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="84" FROM="25" TO="26" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="85" FROM="18" TO="30" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="86" FROM="24" TO="31" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="87" FROM="30" TO="31" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="88" FROM="31" TO="32" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="89" FROM="32" TO="50" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="90" FROM="5" TO="40" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="91" FROM="10" TO="41" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="92" FROM="15" TO="42" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="93" FROM="21" TO="43" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="94" FROM="40" TO="41" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="95" FROM="41" TO="42" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="96" FROM="42" TO="43" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="97" FROM="43" TO="44" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="98" FROM="44" TO="50" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="99" FROM="26" TO="50" TEXT="" />
+          <CONNECTION FORMAT="1.00" ID="100" FROM="50" TO="51" TEXT="" />
+        </CONNECTIONS>
+      </DIAGRAM>
+      <DIAGRAM FORMAT="1.00" ID="2" NAME="SBMS.adaptive_charging" CREATED="2026.12.10 11:03:21" MODIFIED="2026.12.10 11:03:21">
         <LAYOUT FORMAT="1.00" COLUMNS="1" ROWS="3">
           <ENTRIES>
             <ENTRY COLUMN="0" ROW="0" ANCHOR="True">
               <FIGURE SUBTYPE="PapTitle" FORMAT="1.00" ID="0">
-                <TEXT><![CDATA[Hauptprogramm 1]]></TEXT>
+                <TEXT><![CDATA[SBMS.adaptive_charging]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="0" ROW="1">
+              <FIGURE SUBTYPE="PapStart" FORMAT="1.00" ID="1">
+                <TEXT><![CDATA[Start]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="0" ROW="2">
+              <FIGURE SUBTYPE="PapEnd" FORMAT="1.00" ID="2">
+                <TEXT><![CDATA[Ende]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+          </ENTRIES>
+        </LAYOUT>
+        <CONNECTIONS>
+          <CONNECTION FORMAT="1.00" ID="3" FROM="1" TO="2" TEXT="" />
+        </CONNECTIONS>
+      </DIAGRAM>
+      <DIAGRAM FORMAT="1.00" ID="3" NAME="SBMS.remove" CREATED="2026.12.10 11:03:59" MODIFIED="2026.12.10 11:03:59">
+        <LAYOUT FORMAT="1.00" COLUMNS="1" ROWS="3">
+          <ENTRIES>
+            <ENTRY COLUMN="0" ROW="0" ANCHOR="True">
+              <FIGURE SUBTYPE="PapTitle" FORMAT="1.00" ID="0">
+                <TEXT><![CDATA[SBMS.remove]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="0" ROW="1">
+              <FIGURE SUBTYPE="PapStart" FORMAT="1.00" ID="1">
+                <TEXT><![CDATA[Start]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="0" ROW="2">
+              <FIGURE SUBTYPE="PapEnd" FORMAT="1.00" ID="2">
+                <TEXT><![CDATA[Ende]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+          </ENTRIES>
+        </LAYOUT>
+        <CONNECTIONS>
+          <CONNECTION FORMAT="1.00" ID="3" FROM="1" TO="2" TEXT="" />
+        </CONNECTIONS>
+      </DIAGRAM>
+      <DIAGRAM FORMAT="1.00" ID="4" NAME="SBMS.manuell_charging" CREATED="2026.12.10 11:09:48" MODIFIED="2026.12.10 11:09:48">
+        <LAYOUT FORMAT="1.00" COLUMNS="1" ROWS="3">
+          <ENTRIES>
+            <ENTRY COLUMN="0" ROW="0" ANCHOR="True">
+              <FIGURE SUBTYPE="PapTitle" FORMAT="1.00" ID="0">
+                <TEXT><![CDATA[SBMS.manuell_charging]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="0" ROW="1">
+              <FIGURE SUBTYPE="PapStart" FORMAT="1.00" ID="1">
+                <TEXT><![CDATA[Start]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+            <ENTRY COLUMN="0" ROW="2">
+              <FIGURE SUBTYPE="PapEnd" FORMAT="1.00" ID="2">
+                <TEXT><![CDATA[Ende]]></TEXT>
+              </FIGURE>
+            </ENTRY>
+          </ENTRIES>
+        </LAYOUT>
+        <CONNECTIONS>
+          <CONNECTION FORMAT="1.00" ID="3" FROM="1" TO="2" TEXT="" />
+        </CONNECTIONS>
+      </DIAGRAM>
+      <DIAGRAM FORMAT="1.00" ID="5" NAME="SBMS.foreign_charging()" CREATED="2026.12.10 11:12:27" MODIFIED="2026.12.10 11:12:27">
+        <LAYOUT FORMAT="1.00" COLUMNS="1" ROWS="3">
+          <ENTRIES>
+            <ENTRY COLUMN="0" ROW="0" ANCHOR="True">
+              <FIGURE SUBTYPE="PapTitle" FORMAT="1.00" ID="0">
+                <TEXT><![CDATA[SBMS.foreign_charging()]]></TEXT>
               </FIGURE>
             </ENTRY>
             <ENTRY COLUMN="0" ROW="1">

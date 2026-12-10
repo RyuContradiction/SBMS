@@ -1,0 +1,52 @@
+Verdrahtungsplan · Smartes Batteriemanagementsystem · WiSe26
+Stand der Vorlage: 10.12.2026
+
+1. Übersicht
+
+   Raspberry Pi
+   ├── DSI ───────── 7″-Touchdisplay
+   ├── USB 1 ─────── iMAX B6AC V2 #1 ── Lade- und Balancerleitung ── Akku #1
+   ├── USB 2 ─────── iMAX B6AC V2 #2 ── Lade- und Balancerleitung ── Akku #2
+   ├── USB 3 ─────── iMAX B6AC V2 #3 ── Lade- und Balancerleitung ── Akku #3
+   ├── SPI ───────── RC522 #1, #2, #3
+   ├── 1-Wire ────── DS18B20 + 4,7-kΩ-Pull-up
+   └── I²C ───────── INA226 #1, #2, #3 (Option, siehe Abschnitt 4)
+
+2. Ladepfad je Station
+
+   iMAX-Ausgang (+) ───────────── Akku (+)
+   iMAX-Ausgang (−) ───────────── Akku (−)
+   iMAX-Balancerport ◄─────────── Balancerstecker des LiPo-Akkus
+
+   Ladeleitungen direkt zwischen iMAX und Akku führen. Das Breadboard
+   dient ausschließlich der Logikverdrahtung. Jeder iMAX erhält seine
+   eigene Netzversorgung. Pi und Display gemäß Anschlussvorgaben des
+   konkreten Displaymodells versorgen.
+
+3. Raspberry-Pi-Anschlüsse (physische Pins)
+
+   Signal                     Pi-Pin
+   ───────────────────────────────────────────────────────────────
+   RC522 MOSI, alle           Pin 19 (GPIO10)
+   RC522 MISO, alle           Pin 21 (GPIO9)
+   RC522 SCLK, alle           Pin 23 (GPIO11)
+   RC522 #1 CS / RST          Pin 24 (CE0) / Pin 11 (GPIO17)
+   RC522 #2 CS / RST          Pin 26 (CE1) / Pin 13 (GPIO27)
+   RC522 #3 CS / RST          Pin 22 (GPIO25) / Pin 15 (GPIO22)
+   INA226 SDA / SCL           Pin 3 (GPIO2) / Pin 5 (GPIO3)
+   DS18B20 DQ                 Pin 7 (GPIO4)
+   Logikversorgung            Pin 1 (3,3 V) / Pi-GND
+
+   Beim DS18B20 den 4,7-kΩ-Widerstand zwischen DQ und 3,3 V anschließen.
+   GPIO25 für den dritten RC522 als zusätzlichen Chip-Select konfigurieren.
+   Für optionale INA226-Module unterschiedliche I²C-Adressen einstellen.
+   Akkuspannung von den GPIO-Pins fernhalten.
+
+4. Geplante Ergänzungen im Ladepfad
+
+   Die Vorlage sieht eine rückstellende Sicherung in der Plusleitung
+   und je einen INA226-Shunt in der Minusleitung vor. Vor dem Einbau
+   die Sicherung anhand der exakten Teilenummer und des Datenblatts
+   auslegen. Bei der Shunt-Messung zuerst prüfen, ob USB-Masse oder
+   Balancer-Minus einen parallelen Rückstrompfad bilden. Die Übersicht
+   zeigt den Ladepfad bis zu dieser Prüfung ohne diese Ergänzungen.
